@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Tes PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, sodium, mbstring, json
+          coverage: none
+          tools: composer:v2
+
+      - name: Lint sintaks semua file PHP
+        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 -P4 php -l
+
+      - name: Pasang dependensi
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: PHPUnit (termasuk korpus serangan dan uji HTTP ujung ke ujung)
+        run: vendor/bin/phpunit --no-coverage
+
+  quality:
+    name: Quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, sodium, mbstring, json
+          coverage: pcov
+          tools: composer:v2
+
+      - name: Pasang dependensi
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: PHPCS (PSR-12, keamanan WordPress, kompatibilitas PHP 7.4+)
+        run: vendor/bin/phpcs
+
+      - name: PHPStan level 8
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+      - name: Cakupan tes minimal 85%
+        run: |
+          vendor/bin/phpunit --coverage-clover build/clover.xml
+          php tools/coverage-check.php build/clover.xml 85
+
+      - name: Benchmark Shield (p95 maksimal 5 ms)
+        run: php bench/shield-bench.php 3000 5
+
+  security:
+    name: Pemindaian keamanan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+
+      - name: Audit dependensi Composer
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          composer audit --no-interaction
+
+      - name: Pemindaian rahasia (gitleaks)
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest \
+            detect --source=/repo --redact --verbose --exit-code 1
+
+      - name: SAST (Semgrep, ruleset PHP)
+        run: |
+          python3 -m pip install --quiet semgrep
+          semgrep scan --config p/php --metrics=off --error \
+            --exclude vendor --exclude tests --exclude build .

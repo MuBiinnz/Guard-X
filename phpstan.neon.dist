@@ -1,0 +1,18 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 8
+    phpVersion: 70400
+    paths:
+        - guard-go.php
+        - uninstall.php
+        - shield
+        - src
+        - rules
+        - data
+        - bench
+        - tools
+    bootstrapFiles:
+        - tools/phpstan-bootstrap.php
+    treatPhpDocTypesAsCertain: false

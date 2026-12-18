@@ -1,0 +1,10 @@
+# File pengembangan tidak ikut di paket rilis (git archive / zip GitHub).
+/.github export-ignore
+/tests export-ignore
+/bench export-ignore
+/tools export-ignore
+/phpunit.xml.dist export-ignore
+/phpcs.xml.dist export-ignore
+/phpstan.neon.dist export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore

@@ -1,0 +1,70 @@
+# Korpus request sah: setiap baris WAJIB lolos (skor < ambang).
+# Format: context<TAB>target<TAB>key<TAB>value
+# context: public = pengunjung biasa; admin = editor yang login di wp-admin/REST
+public	query	s	cara membuat website toko online
+public	query	s	union station jakarta
+public	query	s	select your size guide
+public	query	s	javascript tutorial for beginners
+public	query	s	how to sleep better at night
+public	query	s	drop table tennis schedule
+public	query	s	rock & roll; cat lovers club
+public	query	s	50% off & free shipping
+public	query	s	Jl. O'Brien No. 5
+public	query	s	baju "muslim" anak - ukuran 5 or 6 tahun
+public	query	s	1+1=2 matematika dasar
+public	query	utm_source	facebook
+public	query	utm_campaign	promo_12.12_2026
+public	query	fbclid	IwAR3xyz-abc_123
+public	query	gclid	Cj0KCQiA-onjBhDdARIsAKdo
+public	query	redirect_to	https://example.com/wp-admin/
+public	query	orderby	price-desc
+public	query	paged	2
+public	query	add-to-cart	1234
+public	query	filter_color	merah,biru
+public	query	lang	id
+public	query	q	"harga emas" OR "harga perak"
+public	body	comment	Terima kasih, artikelnya sangat membantu! Saya sudah coba di WordPress 6.4.
+public	body	comment	I'd select the union of both options, honestly.
+public	body	comment	Saya pakai PHP 8.1 dan fungsi eval() di tutorial lama, apakah aman?
+public	body	comment	Mau tanya: kenapa SELECT * itu lambat di tabel besar?
+public	body	comment	Kalau "A" = "A" dan B -- C, apa hasilnya?
+public	body	comment	Barangnya bagus :) cuma pengirimannya 3-4 hari ya kak
+public	body	billing_first_name	Budi
+public	body	billing_address_1	Jl. Sudirman Kav. 52-53, Lt. 3 #12
+public	body	billing_company	PT "Maju" Jaya -- Cabang 2
+public	body	billing_email	budi.santoso+promo@gmail.com
+public	body	billing_phone	+62 812-3456-7890
+public	body	order_comments	Tolong kirim sebelum jam 5 sore ya, rumah pagar hijau (sebelah warung)
+public	body	message	<p>Halo, saya mau tanya harga paket website</p>
+public	body	your-subject	Penawaran kerja sama & sponsorship 2027
+public	body	pwd	' OR '1'='1 <script>
+public	body	password_1	P@ssw0rd'; DROP TABLE--
+public	body	woocommerce-process-checkout-nonce	a1b2c3d4e5
+public	body	_wp_http_referer	/checkout/?coupon=HEMAT10
+public	body	payment_method	midtrans
+public	cookie	cart_hash	3f2a9c1b8d7e6f5a4b3c2d1e0f9a8b7c
+public	cookie	pll_language	id
+public	cookie	cookieyes-consent	consentid:abc,consent:yes,action:yes,necessary:yes
+public	ua	ua	Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1
+public	ua	ua	Googlebot/2.1 (+http://www.google.com/bot.html)
+public	ua	ua	WordPress/6.6; https://example.com
+public	ua	ua	Mozilla/5.0 (Linux; Android 14; SM-A546E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36
+public	path	path	/wp-content/uploads/2026/12/foto-produk.jpg
+public	path	path	/produk/kaos-polos-hitam/
+public	path	path	/wp-admin/admin-ajax.php
+public	path	path	/wp-json/wc/store/v1/cart
+public	path	path	/feed/
+public	path	path	/my-account/edit-address/
+public	path	path	/blog/cara-mengamankan-wp-config-php/
+public	path	path	/environment-friendly-packaging/
+public	path	path	/wp-login.php
+public	path	path	/xmlrpc.php
+public	filename	file	laporan-keuangan-2026.pdf
+public	filename	file	foto profil.JPG
+public	filename	file	Surat Lamaran (final).docx
+admin	body	content	<!-- wp:paragraph --><p>Kunjungi <a href="https://example.com" onclick="gtag('event','klik')">toko kami</a></p><!-- /wp:paragraph -->
+admin	body	content	<script async src="https://www.googletagmanager.com/gtag/js?id=G-ABC123"></script>
+admin	body	content	<iframe src="https://www.youtube.com/embed/abc123" allowfullscreen></iframe>
+admin	body	content	<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>
+admin	body	_elementor_data	[{"id":"a1b2","elType":"widget","settings":{"html":"<div onclick=\"openMenu()\">Menu</div>"}}]
+admin	body	snippet_code	<?php echo esc_html( get_the_title() ); ?>

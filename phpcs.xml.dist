@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<ruleset name="Guard Go">
+    <description>PSR-12 + sniff keamanan WordPress + kompatibilitas PHP 7.4.</description>
+
+    <file>guard-go.php</file>
+    <file>uninstall.php</file>
+    <file>shield</file>
+    <file>src</file>
+    <file>rules</file>
+    <file>data</file>
+
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <config name="testVersion" value="7.4-"/>
+    <config name="minimum_wp_version" value="6.0"/>
+    <config name="text_domain" value="guard-go"/>
+
+    <rule ref="PSR12">
+        <!-- File shield/bootstrap.php dan file aturan sengaja punya efek samping. -->
+        <exclude name="PSR1.Files.SideEffects.FoundWithSymbols"/>
+    </rule>
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="200"/>
+            <property name="absoluteLineLimit" value="0"/>
+        </properties>
+        <!-- Pola regex aturan lebih mudah diaudit dalam satu baris. -->
+        <exclude-pattern>rules/*</exclude-pattern>
+    </rule>
+
+    <!-- Kompatibilitas PHP 7.4 sampai versi terbaru. -->
+    <rule ref="PHPCompatibilityWP"/>
+
+    <!-- Keamanan WordPress: escaping output, nonce, sanitasi input. -->
+    <rule ref="WordPress.Security"/>
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="guard-go"/>
+            </property>
+        </properties>
+    </rule>
+    <rule ref="WordPress.PHP.DontExtract"/>
+    <rule ref="WordPress.PHP.RestrictedPHPFunctions"/>
+    <rule ref="Generic.PHP.ForbiddenFunctions">
+        <properties>
+            <property name="forbiddenFunctions" type="array">
+                <element key="eval" value="null"/>
+                <element key="create_function" value="null"/>
+                <element key="shell_exec" value="null"/>
+                <element key="exec" value="null"/>
+                <element key="system" value="null"/>
+                <element key="passthru" value="null"/>
+                <element key="proc_open" value="null"/>
+                <element key="popen" value="null"/>
+                <element key="unserialize" value="null"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!--
+        Shield berjalan sebelum WordPress dimuat dan sengaja membaca input
+        mentah untuk diperiksa; fungsi sanitasi WordPress tidak tersedia di sana.
+    -->
+    <rule ref="WordPress.Security.ValidatedSanitizedInput">
+        <exclude-pattern>src/Shield/*</exclude-pattern>
+        <exclude-pattern>shield/*</exclude-pattern>
+    </rule>
+    <rule ref="WordPress.Security.NonceVerification">
+        <exclude-pattern>src/Shield/*</exclude-pattern>
+        <exclude-pattern>shield/*</exclude-pattern>
+    </rule>
+    <!-- Halaman blokir Shield dibuat tanpa WordPress; nilai referensi sudah difilter heksadesimal. -->
+    <rule ref="WordPress.Security.EscapeOutput">
+        <exclude-pattern>src/Shield/HttpResponder.php</exclude-pattern>
+    </rule>
+</ruleset>
